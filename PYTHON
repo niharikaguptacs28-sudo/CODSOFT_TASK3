@@ -1,0 +1,13 @@
+letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+numbers = "0123456789"
+symbols = "!@#$%^&*"
+
+chars = letters + numbers + symbols
+length = int(input("enter the length of the password:"))
+
+password = ""
+for i in range(length):
+    index = (i * 7 + 3) % len(chars)  #formula to make the password random
+    password += chars[index]
+
+print("Generated password:", password)
